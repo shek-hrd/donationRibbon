@@ -1,5 +1,5 @@
 /*!
- * donationRibbon v1.0.0
+ * donationRibbon v1.0.1
  * A polite, smart, self-minimizing donation ribbon. Zero dependencies.
  * Waits for a quiet moment and an empty corner, then shows a small
  * "Support" pill that expands into a card with your wallet address.
@@ -78,13 +78,15 @@
 
   /* ---------- markup + styles (Shadow DOM keeps host pages clean) ---------- */
   var CSS = [
-    ':host{position:fixed;bottom:16px;z-index:2147483000;pointer-events:none;direction:ltr;',
+    ':host{position:fixed;bottom:16px;z-index:2147483000;pointer-events:none;direction:ltr;width:min(320px,calc(100vw - 32px));height:0;',
     'font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45;',
     '--dr-bg1:#1d2636;--dr-bg2:#131926;--dr-ink:#f4f6fb;--dr-dim:#a8b3c7;--dr-accent:#f6a821;--dr-line:rgba(255,255,255,.14);}',
     ':host(.dr-left){left:16px;}',
     ':host(.dr-right){right:16px;}',
+    ':host(.dr-left) .dr-el{left:0;}',
+    ':host(.dr-right) .dr-el{right:0;}',
     '*{box-sizing:border-box;}',
-    '.dr-el{pointer-events:none;visibility:hidden;opacity:0;transform:translateY(8px);',
+    '.dr-el{position:absolute;bottom:0;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(8px);',
     'transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s;}',
     '.dr-el.dr-in{pointer-events:auto;visibility:visible;opacity:1;transform:none;',
     'transition:opacity .35s ease,transform .35s ease,visibility 0s;}',
@@ -345,7 +347,7 @@
 
   /* ---------- tiny debug/demo API ---------- */
   window.DonationRibbon = {
-    version: '1.0.0',
+    version: '1.0.1',
     show: function () { openCard(state === 'dot'); },
     minimize: function () { toDot('persist'); },
     reset: function () {

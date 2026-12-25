@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>donationRibbon — demo</title>
+<meta name="description" content="A polite, smart, self-minimizing donation ribbon. Zero dependencies, one line to embed.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 64px 20px 140px; }
+  h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  h1 .heart { color: #f6a821; }
+  .tagline { color: #9aa7b8; margin: 0 0 40px; font-size: 15px; }
+  h2 { font-size: 18px; margin: 36px 0 12px; }
+  p { margin: 0 0 14px; color: #c3cdde; font-size: 14px; }
+  .card {
+    background: #161d29; border: 1px solid #232d3f; border-radius: 14px;
+    padding: 18px 20px; margin: 14px 0;
+  }
+  pre {
+    background: #0a0e14; border: 1px solid #232d3f; border-radius: 12px;
+    padding: 16px; overflow-x: auto; font-size: 12.5px; color: #a9d1ff;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .btns button, .btns a {
+    padding: 9px 16px; border-radius: 10px; border: 1px solid #2c3a52;
+    background: #1b2433; color: #e6edf3; font-size: 13px; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .btns button:hover, .btns a:hover { border-color: #f6a821; color: #ffd479; }
+  ul { margin: 0 0 14px; padding-left: 20px; color: #c3cdde; font-size: 14px; }
+  li { margin-bottom: 6px; }
+  .muted { color: #8b97ad; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>donationRibbon <span class="heart">&#9829;</span></h1>
+  <p class="tagline">A polite, smart, self-minimizing donation ribbon. This page runs the real embed.</p>
+
+  <h2>How it behaves</h2>
+  <div class="card">
+    <ul>
+      <li>Waits until you go idle (3&nbsp;seconds on this demo page, 20 by default) before it appears.</li>
+      <li>Picks the emptier bottom corner of the page, so it never sits on top of content.</li>
+      <li>First shows a small pill; clicking it reveals the full card (progressive disclosure).</li>
+      <li>If ignored for a minute, it quietly shrinks to a tiny dot. Minimizing is remembered.</li>
+      <li>Never suggests amounts — the address is yours to send whatever feels right.</li>
+      <li>Click the address or Copy to grab the wallet address; <em>Send</em> opens your wallet app.</li>
+      <li>Points to the <a href="https://shek-hrd.github.io/breakthroughIdeas/" target="_blank" rel="noopener">breakthroughIdeas ideas globe</a>.</li>
+    </ul>
+    <div class="btns">
+      <button onclick="DonationRibbon.show()">Open the card now</button>
+      <button onclick="DonationRibbon.minimize()">Minimize to dot</button>
+      <button onclick="DonationRibbon.reset()">Reset (forget minimized)</button>
+    </div>
+  </div>
+
+  <h2>One line to embed anywhere</h2>
+  <p>Paste this into any page. That is the whole integration — no build step, no dependencies.</p>
+  <pre><code>&lt;script src="https://cdn.jsdelivr.net/gh/shek-hrd/donationRibbon@main/donation-ribbon.js" defer&gt;&lt;/script&gt;</code></pre>
+  <p class="muted">This demo uses <code>data-idle="3"</code> so you can see it quickly; every option is documented in the README.</p>
+
+  <h2>Try it</h2>
+  <p>Stop moving your mouse and typing for three seconds — the pill appears in an empty corner. Click it. Copy the address. Then minimize it and reload the page: it remembers you, and stays a quiet dot until you click it again.</p>
+  <p class="muted">Regular filler text lives below, so the demo has realistic page content.</p>
+  <p>Every project starts as a sketch — a rough idea that refuses to stay quiet. The globe over at breakthroughIdeas collects those sketches into one sphere you can spin, where each idea connects to the next. Support, when it comes, is what turns sketches into shipped things.</p>
+  <p>The ribbon you see here is deliberately small. It waits for a pause instead of interrupting one, and it never asks for a number — it just offers an address and gets out of the way.</p>
+</div>
+
+<!-- The actual embed. data-idle="3" only for this demo; default is 20 seconds. -->
+<script src="https://cdn.jsdelivr.net/gh/shek-hrd/donationRibbon@main/donation-ribbon.js" data-idle="3" defer></script>
+<!-- Offline/local alternative: <script src="./donation-ribbon.js" data-idle="3" defer></script> -->
+</body>
+</html>

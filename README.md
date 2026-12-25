@@ -13,11 +13,13 @@ Paste this into any HTML page — that is the entire integration:
 ```
 
 Works on plain HTML, GitHub Pages, React, Vue, WordPress, anything that renders a page.
-For a locked-down version, pin a tag instead of `@main`:
+For a locked-down version, pin the exact commit instead of `@main`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/shek-hrd/donationRibbon@v1.0.0/donation-ribbon.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/shek-hrd/donationRibbon@6cbc57a/donation-ribbon.js" defer></script>
 ```
+
+(Once you publish a release tag on GitHub, you can pin that instead, e.g. `@v1.0.0`.)
 
 ## How it behaves
 

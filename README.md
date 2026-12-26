@@ -16,10 +16,10 @@ Works on plain HTML, GitHub Pages, React, Vue, WordPress, anything that renders 
 For a locked-down version, pin the exact commit instead of `@main`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/shek-hrd/donationRibbon@6cbc57a/donation-ribbon.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/shek-hrd/donationRibbon@2a054bd/donation-ribbon.js" defer></script>
 ```
 
-(Once you publish a release tag on GitHub, you can pin that instead, e.g. `@v1.0.0`.)
+(Once you publish a release tag on GitHub, you can pin that instead, e.g. `@v1.0.1`.)
 
 ## How it behaves
 
